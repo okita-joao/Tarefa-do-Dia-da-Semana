@@ -31,3 +31,11 @@ Chama `consultar` com o dia `"quarta-feira"`, o usuário `"Ana"` e a tarefa `"Im
 
 **Teste 3 — Entrada inválida**
 Chama `consultar` com o dia `"dia-inexistente"`. Como não há estratégia registrada para esse valor, o componente `Programa` recorre automaticamente à `DiaInvalido`, confirmando que o programa não é interrompido por entradas inesperadas.
+
+## Respostas das questões
+
+1) Para evitar verificações repetidas de valores nulos no código principal (no Main.java), basta deixar uma classe (a classe Programa.java) responsável pela busca e pela seleção da estratégia, retornando sempre um objeto válido.  Assim, o código principal apenas chama o método desejado da estratégia sem precisar se preocupar em ficar verificando se o retorno é null.
+
+2) O padrão de projeto que pode ser utilizado é o Null Object.
+
+3) O padrão pode ser incorporado criando uma classe concreta (DiaInvalido.java) que herda de Estrategia.java. Em vez de a classe criada representar uma estratégia de algum dia da semana, ela representa uma estratégia para um dia inválido, que por sua vez possui um comportamento neutro. Quando algum dia não for encontrado na tabela hash (lógica pertencente à classe Programa.java), será retornado uma nova instância de DiaInvalido (para quem estiver requisitando no programa principal), evitando erros de execução.
